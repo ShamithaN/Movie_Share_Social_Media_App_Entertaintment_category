@@ -1,0 +1,37 @@
+═══════════════════════════════════════════════════════════════════════════
+🚀 QUICK TMDB API KEY SETUP - DO THIS NOW!
+═══════════════════════════════════════════════════════════════════════════
+
+STEP 1: GET YOUR FREE API KEY (Takes 2 minutes)
+─────────────────────────────────────────────────────────────────────────
+1. Go to: https://www.themoviedb.org/
+2. Sign up for FREE account
+3. Go to: Settings → API → Request an API Key
+4. Choose "Developer"
+5. Fill the form (any info works for development)
+6. Copy your API key (long string like: abc123def456...)
+
+STEP 2: ADD IT TO YOUR PROJECT
+─────────────────────────────────────────────────────────────────────────
+Open this file: config/api.ts
+
+Find this line (line 7):
+  export const TMDB_API_KEY = process.env.EXPO_PUBLIC_TMDB_API_KEY || "YOUR_TMDB_API_KEY_HERE";
+
+Change it to (replace with YOUR actual key):
+  export const TMDB_API_KEY = "your_actual_api_key_paste_here";
+
+Example:
+  export const TMDB_API_KEY = "abc123def456ghi789jkl012mno345pqr678stu901vwx234yz";
+
+STEP 3: RESTART THE APP
+─────────────────────────────────────────────────────────────────────────
+1. Stop Expo server (Ctrl+C)
+2. Run again: npx expo start --android
+
+That's it! Movies will now load! 🎉
+
+═══════════════════════════════════════════════════════════════════════════
+For detailed instructions, see: TMDB_API_SETUP.md
+═══════════════════════════════════════════════════════════════════════════
+
