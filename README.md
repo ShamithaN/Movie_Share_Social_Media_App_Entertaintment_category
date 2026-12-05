@@ -1,221 +1,89 @@
-# MeowLens - Movie Share Social Media App (Entertainment Category)
+# MeowLens — Movie Discovery and Favorites App
 
-A modern React Native social media app for sharing and discovering entertainment content, built with Expo Router, Redux Toolkit, and The Movie Database (TMDB) API.
+## Overview
 
-## Features
+MeowLens is an Expo/React Native application for discovering movies, viewing movie details, and maintaining a personal favorites list. It uses file-based navigation through Expo Router, Redux Toolkit for shared application state, AsyncStorage for persistence, TMDB for movie data, and a demo authentication service.
 
-### ✅ User Authentication
-- **Registration & Login**: Secure user authentication using DummyJSON API
-- **Form Validation**: Yup schema validation for all input fields
-- **Persistent Sessions**: Authentication state stored securely using AsyncStorage
-- **User Profile**: Display logged-in user's name/username in the app header
+## Features and user flows
 
-### ✅ Navigation Structure
-- **Expo Router**: File-based routing with stack and tab navigation
-- **Bottom Tab Navigation**: Easy access to Home and Favorites screens
-- **Stack Navigation**: Seamless navigation between screens
+- **Authentication:** sign-in and sign-up routes with Yup-based form schemas; the current auth slice calls a demo API and persists the resulting session state locally. This is suitable for development, not production identity management.
+- **Movie discovery:** home screen requests movie data from TMDB; movie cards provide poster, title, overview, and rating information. Search and refresh behavior are available in the home flow.
+- **Details:** a dedicated details route displays information for the selected movie and allows a user to toggle its favorite state.
+- **Favorites:** a separate favorites tab uses a Redux slice and AsyncStorage-backed persistence.
+- **Theme:** the theme slice stores the selected appearance preference and exposes it across the app.
+- **Navigation:** Expo Router groups authentication screens separately from the main tab layout.
 
-### ✅ Home Screen (Dynamic Movie List)
-- **TMDB API Integration**: Fetches popular movies and search results
-- **Movie Cards**: Each card displays:
-  - Movie poster/image
-  - Title
-  - Description/overview
-  - Rating (star rating)
-  - Status badge (New, Popular, or Active)
-- **Search Functionality**: Real-time movie search
-- **Pull to Refresh**: Refresh movie list
+## Technology
 
-### ✅ Movie Details Screen
-- **Comprehensive Information**: Full movie details including:
-  - Backdrop image
-  - Title and overview
-  - Release date
-  - Rating and vote count
-  - Popularity metrics
-- **Navigation**: Easy navigation back to home
-- **Favorite Toggle**: Add/remove from favorites directly from details
+- Expo and React Native with TypeScript
+- Expo Router and React Navigation bottom tabs
+- Redux Toolkit and React Redux
+- AsyncStorage for persisted client-side state
+- Yup validation schemas
+- TMDB API for movie discovery
+- Jest with the `jest-expo` preset and Expo linting
 
-### ✅ Favorites Management
-- **Persistent Storage**: Favorites saved using AsyncStorage
-- **Redux State Management**: Centralized state management for favorites
-- **Favorites Screen**: Dedicated screen to view all favorited movies
-- **Toggle Functionality**: Add/remove favorites from any screen
+## Requirements
 
-### ✅ Styling and UI
-- **Consistent Design**: Clean, modern UI with consistent styling
-- **Feather Icons**: All icons use react-native-feather library
-- **Responsive Design**: Works on various screen sizes
-- **Card-based Layout**: Beautiful card components for movies
+- Node.js and npm
+- Expo-supported Android/iOS tooling for native simulators or devices; Expo Go can be used for compatible development workflows
+- Network access to the configured TMDB and demo-auth services
 
-### ✅ Dark Mode (Bonus Feature)
-- **Theme Toggle**: Toggle between light and dark modes
-- **Persistent Theme**: Theme preference saved to AsyncStorage
-- **System-wide Support**: All screens support dark mode
-
-### ✅ State Management
-- **Redux Toolkit**: Modern Redux with Redux Toolkit
-- **Slices**: Organized state slices for:
-  - Authentication (authSlice)
-  - Favorites (favoritesSlice)
-  - Theme (themeSlice)
-- **TypeScript Support**: Full TypeScript types for all state
-
-## Setup Instructions
-
-### 1. Install Dependencies
+## Install and start
 
 ```bash
 npm install
+npm start
 ```
 
-### 2. Configure API Keys
-
-**TMDB API Key (Required for Movies):**
-1. Visit [The Movie Database](https://www.themoviedb.org/)
-2. Create a free account
-3. Go to Settings > API
-4. Request an API key (it's free!)
-5. Choose one of the following methods:
-
-**Option 1: Environment Variable (Recommended)**
-Create a `.env` file in the root directory:
-```
-EXPO_PUBLIC_TMDB_API_KEY=your_actual_api_key_here
-```
-
-Then install the dotenv package:
-```bash
-npm install dotenv
-```
-
-**Option 2: Direct Configuration**
-Open `config/api.ts` and replace `YOUR_TMDB_API_KEY_HERE` with your actual API key:
-
-```typescript
-// config/api.ts
-export const TMDB_API_KEY = "your_actual_api_key_here";
-```
-
-**DummyJSON API (No Key Required):**
-- The app uses DummyJSON for authentication, which doesn't require an API key
-
-### 3. Start the App
+Use the Expo CLI prompts to open a platform, or run one of the project scripts:
 
 ```bash
-npx expo start
+npm run start:android
+npm run start:ios
+npm run start:web
 ```
 
-Then:
-- Press `i` for iOS simulator
-- Press `a` for Android emulator
-- Scan QR code with Expo Go app on your device
+For a web browser, use the web script. For native development, install the required Android/iOS toolchains following the Expo documentation.
 
-## Project Structure
+## TMDB configuration
 
-```
-├── app/
-│   ├── (auth)/          # Authentication screens
-│   │   ├── signin.tsx   # Login screen
-│   │   └── signup.tsx   # Registration screen
-│   ├── (tabs)/          # Tab navigation screens
-│   │   ├── home.tsx     # Home screen with movie list
-│   │   ├── favorite.tsx # Favorites screen
-│   │   └── details.tsx  # Movie details screen
-│   ├── index.tsx        # Landing/redirect screen
-│   └── _layout.tsx      # Root layout with Redux Provider
-├── components/
-│   └── ui/
-│       ├── MovieCard.tsx    # Movie card component
-│       └── ImageCard.tsx    # Legacy image card (kept for compatibility)
-├── store/
-│   ├── store.ts         # Redux store configuration
-│   ├── hooks.ts         # Typed Redux hooks
-│   └── slices/
-│       ├── authSlice.ts      # Authentication state
-│       ├── favoritesSlice.ts # Favorites state
-│       └── themeSlice.ts     # Theme state
-├── config/
-│   └── api.ts           # API configuration
-├── utils/
-│   └── validation.ts    # Yup validation schemas
-└── contexts/
-    └── LikeContext.tsx  # Legacy like context (kept for compatibility)
+The API configuration is in `config/api.ts`. It reads `EXPO_PUBLIC_TMDB_API_KEY` and currently falls back to a placeholder when the variable is missing. For local development, create an untracked root `.env` file containing:
+
+```dotenv
+EXPO_PUBLIC_TMDB_API_KEY=your_tmdb_api_key
 ```
 
-## Key Technologies
+Restart Expo after changing environment values. Variables prefixed with `EXPO_PUBLIC_` are embedded in the client bundle and are visible to users; use only the TMDB client key intended for public app use, and never put private server credentials in this variable. Do not replace the placeholder by committing a real key.
 
-- **Expo Router**: File-based routing
-- **Redux Toolkit**: State management
-- **AsyncStorage**: Persistent storage
-- **Yup**: Form validation
-- **react-native-feather**: Icon library
-- **TypeScript**: Type safety
-- **TMDB API**: Movie data
-- **DummyJSON API**: User authentication
+## Authentication and data notes
 
-## Testing the App
+The current authentication integration uses a public demo API rather than a project-owned identity backend. Do not use real user credentials, personal information, or this demo flow for production accounts. Favorites and theme preferences are stored on the device; they are not a cloud-synchronized user profile. Movie discovery requires internet access and a valid TMDB key.
 
-### Test Credentials (DummyJSON)
-You can use any of these test credentials from DummyJSON:
-- Username: `kminchelle`
-- Password: `0lelplR`
+## Project structure
 
-Or create a new account through the signup screen.
+- `app/(auth)/` — sign-in and sign-up routes
+- `app/(tabs)/` — home, details, favorites, and tab navigation
+- `app/_layout.tsx` and `app/index.tsx` — root layout and initial route
+- `components/` — reusable movie, video, and navigation UI
+- `config/api.ts` — TMDB API configuration
+- `store/` — Redux store, typed hooks, and auth/favorites/theme slices
+- `utils/validation.ts` — login and registration validation schemas
+- `contexts/` — legacy like context retained in the codebase
+- `assets/` — application icons, images, and fonts
 
-## Features Implementation Details
+## Quality checks
 
-### Authentication Flow
-1. User enters credentials
-2. Yup validates the input
-3. API call to DummyJSON
-4. On success, token and user data stored in AsyncStorage
-5. Redux state updated
-6. User redirected to home screen
+```bash
+npm run lint
+npm test -- --watchAll=false
+```
 
-### Favorites Flow
-1. User taps heart icon on any movie
-2. Redux action dispatched
-3. Movie added/removed from favorites array
-4. AsyncStorage updated automatically
-5. UI updates immediately
-
-### Theme Flow
-1. User taps theme toggle button
-2. Redux action dispatched
-3. Theme mode toggled
-4. AsyncStorage updated
-5. All screens update to new theme
-
-## Best Practices Implemented
-
-✅ **Feature-based commits**: Code organized by features
-✅ **Proper validations**: Yup schemas for all forms
-✅ **Decoupled code**: Modular components and slices
-✅ **Testable structure**: Separated concerns
-✅ **Industry standards**: TypeScript, Redux Toolkit, modern React patterns
-✅ **Security**: Secure storage for tokens and user data
+The `npm test` script is configured for Jest watch mode; the additional flag runs it once. Review test output for the current project setup before release.
 
 ## Troubleshooting
 
-### Movies not loading?
-- Check your TMDB API key in `config/api.ts`
-- Ensure you have an active internet connection
-- Check the console for API errors
-
-### Authentication not working?
-- DummyJSON API might be temporarily unavailable
-- Check network connectivity
-- Verify credentials format
-
-### Dark mode not persisting?
-- Check AsyncStorage permissions
-- Clear app data and restart
-
-## License
-
-This project is created for educational purposes.
-
-## Contributing
-
-Feel free to submit issues and enhancement requests!
+- **Movies do not load:** confirm the public TMDB key is configured, restart Expo, and check network/API responses.
+- **Authentication fails:** the demo service must be reachable; this app does not provide a production account backend.
+- **Favorites or theme reset:** verify AsyncStorage availability on the target platform and check the relevant Redux persistence/loading path.
+- **Native dependency errors:** run `npx expo-doctor` and follow the platform-specific Expo setup guidance.
